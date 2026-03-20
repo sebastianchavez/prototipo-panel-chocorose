@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,900&amp;family=Manrope:wght@300;400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .glass-header {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: #f9f9fb;
+        }
+
+        .serif-display {
+            font-family: 'Noto Serif', serif;
+        }
+
+        /* Custom scrollbar for a premium feel */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #e3bdc3;
+            border-radius: 10px;
+        }
+
+        .sidebar-shell,
+        .main-shell,
+        .panel-overlay,
+        .sidebar-copy,
+        .nav-label,
+        .sidebar-action-label {
+            transition: all 0.25s ease;
+        }
+
+        .panel-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(26, 28, 29, 0.36);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 35;
+        }
+
+        @media (max-width: 1023px) {
+            .sidebar-shell {
+                transform: translateX(-100%);
+                width: min(18rem, 86vw);
+                box-shadow: 0 20px 40px rgba(26, 28, 29, 0.18);
+            }
+
+            body.sidebar-open .sidebar-shell {
+                transform: translateX(0);
+            }
+
+            body.sidebar-open .panel-overlay {
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            .main-shell {
+                margin-left: 0 !important;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            body.sidebar-collapsed .sidebar-shell {
+                width: 5.5rem;
+            }
+
+            body.sidebar-collapsed .main-shell {
+                margin-left: 5.5rem;
+            }
+
+            body.sidebar-collapsed .sidebar-copy,
+            body.sidebar-collapsed .nav-label,
+            body.sidebar-collapsed .sidebar-action-label {
+                opacity: 0;
+                width: 0;
+                margin: 0;
+                overflow: hidden;
+                pointer-events: none;
+                white-space: nowrap;
+            }
+
+            body.sidebar-collapsed .sidebar-link,
+            body.sidebar-collapsed .sidebar-footer-link,
+            body.sidebar-collapsed .sidebar-action,
+            body.sidebar-collapsed .sidebar-brand {
+                justify-content: center;
+            }
+
+            body.sidebar-collapsed .sidebar-link,
+            body.sidebar-collapsed .sidebar-footer-link {
+                padding-left: 0.875rem;
+                padding-right: 0.875rem;
+            }
+
+            body.sidebar-collapsed .active-link {
+                margin-left: 0.75rem;
+                margin-right: 0.75rem;
+                padding-left: 0.875rem;
+                border-radius: 9999px;
+            }
+
+            body.sidebar-collapsed .sidebar-section,
+            body.sidebar-collapsed .sidebar-footer {
+                padding-left: 0.75rem;
+                padding-right: 0.75rem;
+            }
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "background": "#f9f9fb",
+                        "on-primary-container": "#fff2f4",
+                        "surface-container-high": "#e8e8ea",
+                        "tertiary": "#794a5c",
+                        "outline-variant": "#e3bdc3",
+                        "on-primary-fixed": "#3f001b",
+                        "on-surface": "#1a1c1d",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#fff3f5",
+                        "surface-container": "#eeeef0",
+                        "inverse-surface": "#2f3132",
+                        "surface-dim": "#d9dadc",
+                        "on-tertiary-fixed": "#330f1f",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#c33f6f",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed-dim": "#ffb1c5",
+                        "on-error-container": "#93000a",
+                        "primary": "#a22556",
+                        "on-tertiary-fixed-variant": "#65394b",
+                        "tertiary-fixed-dim": "#f2b6cb",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "primary-fixed": "#ffd9e1",
+                        "secondary-container": "#e0dfdf",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f3f3f5",
+                        "tertiary-container": "#946275",
+                        "tertiary-fixed": "#ffd9e4",
+                        "on-background": "#1a1c1d",
+                        "on-surface-variant": "#5a4044",
+                        "on-primary-fixed-variant": "#8b0e45",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#464747",
+                        "on-error": "#ffffff",
+                        "secondary": "#5e5e5f",
+                        "secondary-fixed-dim": "#c7c6c6",
+                        "outline": "#8e6f74",
+                        "inverse-primary": "#ffb1c5",
+                        "inverse-on-surface": "#f0f0f2",
+                        "surface-variant": "#e2e2e4",
+                        "on-secondary-container": "#626363",
+                        "secondary-fixed": "#e3e2e2",
+                        "on-primary": "#ffffff",
+                        "surface": "#f9f9fb",
+                        "surface-container-highest": "#e2e2e4",
+                        "surface-tint": "#ab2c5d",
+                        "surface-bright": "#f9f9fb"
+                    },
+                    fontFamily: {
+                        "headline": ["Noto Serif"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-background text-on-surface">
+    <!-- SideNavBar (Authority: Shared Components JSON) -->
+    <aside id="panel-sidebar"
+        class="sidebar-shell h-screen w-64 fixed left-0 top-0 overflow-y-auto bg-slate-100 dark:bg-slate-950 flex flex-col h-full py-6 z-40">
+        <div class="sidebar-brand sidebar-section px-8 mb-10 flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined">bakery_dining</span>
+            </div>
+            <div class="sidebar-copy min-w-0">
+                <h1 class="text-xl font-bold text-rose-900 dark:text-rose-100 serif-display italic">Atelier Admin</h1>
+                <p class="text-xs font-semibold tracking-wide text-slate-600 dark:text-slate-400 font-manrope">Chocolatero
+                    Principal</p>
+            </div>
+        </div>
+        <nav class="flex-1 space-y-1">
+            <a class="sidebar-link flex items-center text-slate-600 dark:text-slate-400 hover:text-rose-500 px-8 py-3 transition-transform duration-300 hover:translate-x-1 font-manrope text-sm font-semibold tracking-wide"
+                href="../dashboard/">
+                <span class="material-symbols-outlined mr-3">dashboard</span>
+                <span class="nav-label">Tablero</span>
+            </a>
+            <a class="sidebar-link flex items-center text-slate-600 dark:text-slate-400 hover:text-rose-500 px-8 py-3 transition-transform duration-300 hover:translate-x-1 font-manrope text-sm font-semibold tracking-wide"
+                href="../usuarios/">
+                <span class="material-symbols-outlined mr-3">group</span>
+                <span class="nav-label">Usuarios</span>
+            </a>
+            <a class="sidebar-link flex items-center text-slate-600 dark:text-slate-400 hover:text-rose-500 px-8 py-3 transition-transform duration-300 hover:translate-x-1 font-manrope text-sm font-semibold tracking-wide"
+                href="../categorias/">
+                <span class="material-symbols-outlined mr-3">category</span>
+                <span class="nav-label">Categorias</span>
+            </a>
+            <a class="sidebar-link flex items-center text-slate-600 dark:text-slate-400 hover:text-rose-500 px-8 py-3 transition-transform duration-300 hover:translate-x-1 font-manrope text-sm font-semibold tracking-wide"
+                href="../productos/">
+                <span class="material-symbols-outlined mr-3">inventory_2</span>
+                <span class="nav-label">Productos</span>
+            </a>
+            <!-- Reports is Active -->
+            <a class="sidebar-link active-link bg-white dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 rounded-l-full ml-4 pl-4 py-3 shadow-sm flex items-center transition-transform duration-300 hover:translate-x-1 font-manrope text-sm font-semibold tracking-wide"
+                href="./">
+                <span class="material-symbols-outlined mr-3">assessment</span>
+                <span class="nav-label">Reportes</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer px-8 mt-6">
+            <button
+                class="sidebar-action w-full bg-primary text-on-primary py-3 rounded-xl font-bold text-sm shadow-md hover:opacity-90 transition-opacity">
+                <span class="sidebar-action-label">Nuevo Lote</span>
+            </button>
+        </div>
+        <div class="mt-auto border-t border-slate-200 dark:border-slate-800 pt-4">
+            <a class="sidebar-footer-link flex items-center text-slate-600 dark:text-slate-400 hover:text-rose-500 px-8 py-3 transition-transform duration-300 hover:translate-x-1 font-manrope text-sm font-semibold tracking-wide"
+                href="../">
+                <span class="material-symbols-outlined mr-3">logout</span>
+                <span class="nav-label">Cerrar sesion</span>
+            </a>
+        </div>
+    </aside>
+    <button class="panel-overlay lg:hidden" id="panel-overlay" type="button" aria-label="Cerrar menú lateral"></button>
+    <!-- Main Content -->
+    <main class="main-shell ml-64 min-h-screen">
+        <!-- TopNavBar (Authority: Shared Components JSON) -->
+        <header
+            class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-md sticky top-0 z-30 shadow-sm shadow-rose-900/5 flex justify-between items-center w-full px-4 sm:px-6 lg:px-10 py-4 gap-3">
+            <div class="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
+                <button aria-label="Abrir menú lateral" class="inline-flex lg:hidden items-center justify-center w-10 h-10 rounded-full bg-white/80 text-slate-600 shadow-sm" data-sidebar-toggle="mobile" type="button"><span class="material-symbols-outlined">menu</span></button>
+                <button aria-label="Contraer menú lateral" class="hidden lg:inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/80 text-slate-600 shadow-sm" data-sidebar-toggle="desktop" type="button"><span class="material-symbols-outlined">left_panel_close</span></button>
+                <div class="relative group flex-1 max-w-xs sm:max-w-sm">
+                    <span
+                        class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-rose-600 transition-colors">search</span>
+                    <input
+                        class="bg-surface-container-highest border-none rounded-full pl-10 pr-6 py-2.5 w-full text-sm focus:ring-1 focus:ring-surface-tint focus:bg-white transition-all"
+                        placeholder="Buscar metricas..." type="text" />
+                </div>
+            </div>
+            <div class="flex items-center gap-2 sm:gap-4 lg:gap-6 shrink-0">
+                <button class="hidden sm:inline-flex text-slate-500 hover:text-rose-600 transition-colors">
+                    <span class="material-symbols-outlined">notifications</span>
+                </button>
+                <button class="hidden sm:inline-flex text-slate-500 hover:text-rose-600 transition-colors">
+                    <span class="material-symbols-outlined">settings</span>
+                </button>
+                <div
+                    class="h-8 w-8 rounded-full bg-primary-fixed flex items-center justify-center border border-rose-200 overflow-hidden">
+                    <img class="w-full h-full object-cover" data-alt="Admin Profile Avatar portrait"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHQL3JH2539yqPeYySv1DZmFNBcmcTXL0AS4yChP_gUL2U0xSIsMxovHDABkhsdHO35RfZUw0mBksVnPntwqiyf9ptKi82iK415jz-CR0wTJ-LOii1lzrT48bxitMM-3fT9heSuYy_DbxTubJgokBGvpSe8QI6qDSHkuYZW_iBMUKSbUOs9mbougsUNYyPP4YuEQcY6_pCBHK2Ikz__M0FpfDeq8tDRK0T_8eysI-NScitgWfuCgeKnml4bgtpZwzj0x1psP526oAN" />
+                </div>
+            </div>
+        </header>
+        <div class="px-4 py-6 sm:px-6 lg:px-10 lg:py-10 max-w-7xl mx-auto">
+            <!-- Editorial Header Section -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span
+                        class="text-primary-container font-bold text-xs tracking-widest uppercase mb-2 block">Analitica
+                        de rendimiento</span>
+                    <h2 class="serif-display text-4xl font-bold text-on-surface tracking-tight">Reportes Financieros</h2>
+                </div>
+                <!-- Date Range Picker & Export Buttons -->
+                <div class="flex flex-wrap items-center gap-3">
+                    <div class="flex items-center bg-surface-container-low px-4 py-2.5 rounded-xl border-none">
+                        <span
+                            class="material-symbols-outlined text-sm mr-2 text-on-surface-variant">calendar_today</span>
+                        <span class="text-sm font-semibold text-on-surface-variant">01 Oct 2023 - 31 Oct 2023</span>
+                        <span
+                            class="material-symbols-outlined text-sm ml-4 text-on-surface-variant cursor-pointer">expand_more</span>
+                    </div>
+                    <button
+                        class="flex items-center bg-secondary-fixed text-on-secondary-fixed px-5 py-2.5 rounded-xl font-bold text-sm hover:bg-secondary-fixed-dim transition-colors shadow-sm">
+                        <span class="material-symbols-outlined text-lg mr-2">description</span>
+                        Descargar Excel
+                    </button>
+                    <button
+                        class="flex items-center bg-primary text-on-primary px-5 py-2.5 rounded-xl font-bold text-sm hover:bg-primary-container transition-all shadow-sm">
+                        <span class="material-symbols-outlined text-lg mr-2">picture_as_pdf</span>
+                        Descargar PDF
+                    </button>
+                </div>
+            </div>
+            <!-- Bento Grid Metrics -->
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-12">
+                <div
+                    class="md:col-span-2 bg-surface-container-lowest p-8 rounded-full shadow-sm shadow-rose-900/5 flex flex-col justify-between min-h-[180px]">
+                    <div class="flex justify-between items-start">
+                        <span class="text-on-surface-variant font-bold text-xs uppercase tracking-widest">Ingresos
+                            mensuales</span>
+                        <span
+                            class="bg-tertiary-fixed text-on-tertiary-fixed text-[10px] font-bold px-2 py-1 rounded-full">+12.4%</span>
+                    </div>
+                    <div>
+                        <span class="serif-display text-5xl font-bold text-rose-900">$142,580.00</span>
+                        <p class="text-xs text-on-surface-variant mt-2 font-medium">Frente a $126,800.00 del mes anterior
+                        </p>
+                    </div>
+                </div>
+                <div class="bg-primary-fixed p-8 rounded-full flex flex-col justify-between">
+                    <span class="text-on-primary-fixed-variant font-bold text-xs uppercase tracking-widest">Pedidos
+                        completados</span>
+                    <div>
+                        <span class="serif-display text-4xl font-bold text-on-primary-fixed">1,204</span>
+                        <div class="h-1 w-full bg-on-primary-fixed/10 mt-3 rounded-full overflow-hidden">
+                            <div class="h-full bg-on-primary-fixed w-4/5"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-surface-container-low p-8 rounded-full flex flex-col justify-between">
+                    <span class="text-on-surface-variant font-bold text-xs uppercase tracking-widest">Categoria destacada</span>
+                    <div>
+                        <span class="serif-display text-2xl font-bold text-on-surface block mb-1">Rose Truffle</span>
+                        <span class="text-xs font-bold text-primary italic">34% del total de ventas</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Chart and Details Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Sales Distribution Chart Placeholder -->
+                <div
+                    class="lg:col-span-2 bg-surface-container-lowest rounded-xl p-8 shadow-sm shadow-rose-900/5 border-t-4 border-primary">
+                    <div class="flex justify-between items-center mb-8">
+                        <h3 class="serif-display text-xl font-bold">Flujo de Ingresos</h3>
+                        <div class="flex gap-4">
+                            <div class="flex items-center gap-2">
+                                <span class="h-2 w-2 rounded-full bg-primary"></span>
+                                <span
+                                    class="text-[10px] font-bold uppercase tracking-tighter text-on-surface-variant">Tienda
+                                    en linea</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="h-2 w-2 rounded-full bg-secondary-fixed-dim"></span>
+                                <span
+                                    class="text-[10px] font-bold uppercase tracking-tighter text-on-surface-variant">Ventas
+                                    del panel</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="relative h-64 w-full bg-slate-50 flex items-end justify-between px-4 pb-4 rounded-xl overflow-hidden">
+                        <!-- Simulated Chart Bars with editorial feel -->
+                        <div
+                            class="w-8 bg-secondary-fixed rounded-t-lg h-3/5 relative group cursor-pointer hover:bg-secondary transition-colors">
+                            <div
+                                class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">
+                                $12k</div>
+                        </div>
+                        <div class="w-8 bg-primary-fixed rounded-t-lg h-4/5"></div>
+                        <div class="w-8 bg-secondary-fixed rounded-t-lg h-2/5"></div>
+                        <div class="w-8 bg-primary rounded-t-lg h-full"></div>
+                        <div class="w-8 bg-secondary-fixed rounded-t-lg h-3/5"></div>
+                        <div class="w-8 bg-primary-fixed rounded-t-lg h-2/3"></div>
+                        <div class="w-8 bg-primary-container rounded-t-lg h-4/5"></div>
+                        <div class="w-8 bg-secondary-fixed rounded-t-lg h-1/2"></div>
+                        <div class="w-8 bg-primary-fixed rounded-t-lg h-3/4"></div>
+                        <div class="w-8 bg-primary rounded-t-lg h-5/6"></div>
+                    </div>
+                    <div
+                        class="flex justify-between mt-4 px-4 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">
+                        <span>Lun</span><span>Mar</span><span>Mie</span><span>Jue</span><span>Vie</span><span>Sab</span><span>Dom</span>
+                    </div>
+                </div>
+                <!-- Product Ranking -->
+                <div class="bg-surface-container-low rounded-xl p-8">
+                    <h3 class="serif-display text-xl font-bold mb-6">Productos Destacados</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-surface-container-highest overflow-hidden">
+                                    <img class="w-full h-full object-cover" data-alt="Dark chocolate rose truffles"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBacUrsIYN3hi5tgNeoMVOSO3nUj-5Zyor_i-i_IOeahTP1yCBgm6YObcuBbR5MSqzRoBS1a9NpiRRXIBX4ymfnHNbpU-XhXGHbLmPiAnFmotYaZjKJPKoE2PakJQUO-Hhj498S_-YT-anfRMewcwU5WEvaqB2ZJpeP_VNsX-KP9Zw01-_aHBjfBsjk2HOgqGKvKInJFmLmHoqlFC3tbQL0jGxfR2_jOCth6VPFrsTAGTgsXfCx28gQO9Zf723drNQwK4EuazHXV26M" />
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold text-on-surface">Rose Noir</p>
+                                    <p class="text-[10px] font-semibold text-on-surface-variant">70% cacao</p>
+                                </div>
+                            </div>
+                            <span class="serif-display font-bold text-rose-800">$12.4k</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-surface-container-highest overflow-hidden">
+                                    <img class="w-full h-full object-cover" data-alt="White chocolate with petals"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoauThGAHeLiHOXYjKpj-D5X74nu2QTnJgnBDa0Z40gN8V2X0sPZF8WyzdtSNvSNzuhi09SJSfXSxsevFzMIsJpTMp9zObDgALgwncyBTa_DN2xf4idxoNpSDrwhPK3Jlt03e4daA8UAW6FZWIrZXsarTJHvm-O6nTToASQIq9QMzOFDTspOwE37dtc6NxkrJrByfdP3BEv1DqDgjcycei12ETZjY3lCwkjwgcgd7CgHFRyL8OUrksuCwY3aJuetZnDQppcUS2sOcK" />
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold text-on-surface">Velvet Petal</p>
+                                    <p class="text-[10px] font-semibold text-on-surface-variant">Chocolate blanco</p>
+                                </div>
+                            </div>
+                            <span class="serif-display font-bold text-rose-800">$9.8k</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-surface-container-highest overflow-hidden">
+                                    <img class="w-full h-full object-cover" data-alt="Milk chocolate assortment"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhaaZbqIaAJ5IvfaAVh-hJu3Z4YCmu1kURj45cdwpo7J_sVOErpfT7_13SV2H7WY7HPS727Mfw4hKDnLmpQHvMbNZ82WMaVGfPXBGkupU9s0qQshYzLCXny0vkDM7LZqLw1CmJt5KaG7LhlAAPLWrhPGhYlmMwsXhHbEcfoKXTYNa0OKX27hMiHNFIgnd3TsmvJIx25ZcO8fzrf2V6jv1l8az_hpLI0fMyjkg-_TCF5F_Xwn0p0MVvvN5P_k2Y9St7jVlkQY_HELSe" />
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold text-on-surface">Atelier Milk</p>
+                                    <p class="text-[10px] font-semibold text-on-surface-variant">Clasico</p>
+                                </div>
+                            </div>
+                            <span class="serif-display font-bold text-rose-800">$7.2k</span>
+                        </div>
+                    </div>
+                    <button
+                        class="w-full mt-10 text-xs font-bold uppercase tracking-widest text-primary border-b border-primary/20 pb-2 hover:border-primary transition-all">
+                        Ver detalle de productos
+                    </button>
+                </div>
+            </div>
+            <!-- Detailed Sales Table -->
+            <div class="mt-12 bg-surface-container-lowest rounded-xl shadow-sm shadow-rose-900/5 overflow-hidden">
+                <div class="px-8 py-6 border-b border-surface-container flex justify-between items-center">
+                    <h3 class="serif-display text-xl font-bold">Historial de Transacciones</h3>
+                    <div class="flex gap-2">
+                        <button
+                            class="material-symbols-outlined p-2 text-on-surface-variant hover:bg-surface-container rounded-lg transition-colors">filter_list</button>
+                        <button
+                            class="material-symbols-outlined p-2 text-on-surface-variant hover:bg-surface-container rounded-lg transition-colors">more_vert</button>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr
+                                class="bg-surface-container-low text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">
+                                <th class="px-8 py-4">Pedido</th>
+                                <th class="px-8 py-4">Cliente</th>
+                                <th class="px-8 py-4">Categoria</th>
+                                <th class="px-8 py-4 text-center">Cantidad</th>
+                                <th class="px-8 py-4">Estado</th>
+                                <th class="px-8 py-4 text-right">Monto</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-surface-container font-manrope">
+                            <tr class="hover:bg-surface-container-low transition-colors group">
+                                <td class="px-8 py-5 text-sm font-bold text-on-surface">#CR-9842</td>
+                                <td class="px-8 py-5">
+                                    <div class="flex items-center gap-2">
+                                        <div
+                                            class="w-6 h-6 rounded-full bg-primary-fixed text-[8px] flex items-center justify-center font-bold text-on-primary-fixed">
+                                            ER</div>
+                                        <span class="text-sm font-medium">Elena Rossi</span>
+                                    </div>
+                                </td>
+                                <td class="px-8 py-5">
+                                    <span
+                                        class="bg-tertiary-fixed text-on-tertiary-fixed px-3 py-1 rounded-full text-[10px] font-bold">Dark
+                                        Trufas</span>
+                                </td>
+                                <td class="px-8 py-5 text-center text-sm">24 unidades</td>
+                                <td class="px-8 py-5">
+                                    <div class="flex items-center gap-1 text-green-600 font-bold text-[10px] uppercase">
+                                        <span class="h-1.5 w-1.5 rounded-full bg-green-500"></span>
+                                        Completado
+                                    </div>
+                                </td>
+                                <td class="px-8 py-5 text-right font-bold text-on-surface text-sm">$842.00</td>
+                            </tr>
+                            <tr class="hover:bg-surface-container-low transition-colors group">
+                                <td class="px-8 py-5 text-sm font-bold text-on-surface">#CR-9843</td>
+                                <td class="px-8 py-5">
+                                    <div class="flex items-center gap-2">
+                                        <div
+                                            class="w-6 h-6 rounded-full bg-secondary-fixed text-[8px] flex items-center justify-center font-bold text-on-secondary-fixed">
+                                            MB</div>
+                                        <span class="text-sm font-medium">Marc Bernard</span>
+                                    </div>
+                                </td>
+                                <td class="px-8 py-5">
+                                    <span
+                                        class="bg-primary-fixed text-on-primary-fixed px-3 py-1 rounded-full text-[10px] font-bold">Rose
+                                        Coleccion</span>
+                                </td>
+                                <td class="px-8 py-5 text-center text-sm">12 unidades</td>
+                                <td class="px-8 py-5">
+                                    <div class="flex items-center gap-1 text-rose-600 font-bold text-[10px] uppercase">
+                                        <span class="h-1.5 w-1.5 rounded-full bg-rose-500"></span>
+                                        En proceso
+                                    </div>
+                                </td>
+                                <td class="px-8 py-5 text-right font-bold text-on-surface text-sm">$450.00</td>
+                            </tr>
+                            <tr class="hover:bg-surface-container-low transition-colors group">
+                                <td class="px-8 py-5 text-sm font-bold text-on-surface">#CR-9844</td>
+                                <td class="px-8 py-5">
+                                    <div class="flex items-center gap-2">
+                                        <div
+                                            class="w-6 h-6 rounded-full bg-tertiary-fixed text-[8px] flex items-center justify-center font-bold text-on-tertiary-fixed">
+                                            LW</div>
+                                        <span class="text-sm font-medium">Lydia White</span>
+                                    </div>
+                                </td>
+                                <td class="px-8 py-5">
+                                    <span
+                                        class="bg-surface-container-highest text-on-surface-variant px-3 py-1 rounded-full text-[10px] font-bold">Gift
+                                        Regalo</span>
+                                </td>
+                                <td class="px-8 py-5 text-center text-sm">5 unidades</td>
+                                <td class="px-8 py-5">
+                                    <div class="flex items-center gap-1 text-green-600 font-bold text-[10px] uppercase">
+                                        <span class="h-1.5 w-1.5 rounded-full bg-green-500"></span>
+                                        Completado
+                                    </div>
+                                </td>
+                                <td class="px-8 py-5 text-right font-bold text-on-surface text-sm">$2,105.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="px-8 py-6 bg-surface-container-low flex justify-between items-center">
+                    <span class="text-xs font-semibold text-on-surface-variant italic">Mostrando 3 de 152 transacciones
+                        de este mes</span>
+                    <div class="flex gap-4">
+                        <button
+                            class="text-xs font-bold uppercase tracking-widest opacity-30 cursor-not-allowed">Anterior</button>
+                        <button class="text-xs font-bold uppercase tracking-widest text-primary">Pagina siguiente</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+<script>
+    (function () {
+        const body = document.body;
+        const overlay = document.getElementById('panel-overlay');
+        const mobileToggle = document.querySelector('[data-sidebar-toggle="mobile"]');
+        const desktopToggle = document.querySelector('[data-sidebar-toggle="desktop"]');
+        const desktopIcon = desktopToggle ? desktopToggle.querySelector('.material-symbols-outlined') : null;
+
+        function syncDesktopIcon() {
+            if (!desktopIcon) {
+                return;
+            }
+
+            desktopIcon.textContent = body.classList.contains('sidebar-collapsed') ? 'left_panel_open' : 'left_panel_close';
+        }
+
+        function closeMobileSidebar() {
+            body.classList.remove('sidebar-open');
+        }
+
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', function () {
+                body.classList.toggle('sidebar-open');
+            });
+        }
+
+        if (desktopToggle) {
+            desktopToggle.addEventListener('click', function () {
+                body.classList.toggle('sidebar-collapsed');
+                syncDesktopIcon();
+            });
+        }
+
+        if (overlay) {
+            overlay.addEventListener('click', closeMobileSidebar);
+        }
+
+        window.addEventListener('resize', function () {
+            if (window.innerWidth >= 1024) {
+                closeMobileSidebar();
+            }
+        });
+
+        syncDesktopIcon();
+    }());
+</script>
+</body>
+
+</html>

@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>ChocoRose | Panel de Administración</title>
+  <!-- Google Fonts: Noto Serif for headlines, Manrope for precision -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,900&amp;display=swap"
+    rel="stylesheet" />
+  <!-- Material Symbols -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "background": "#f9f9fb",
+            "on-primary-container": "#fff2f4",
+            "surface-container-high": "#e8e8ea",
+            "tertiary": "#794a5c",
+            "outline-variant": "#e3bdc3",
+            "on-primary-fixed": "#3f001b",
+            "on-surface": "#1a1c1d",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-container": "#fff3f5",
+            "surface-container": "#eeeef0",
+            "inverse-surface": "#2f3132",
+            "surface-dim": "#d9dadc",
+            "on-tertiary-fixed": "#330f1f",
+            "on-secondary": "#ffffff",
+            "primary-container": "#c33f6f",
+            "on-tertiary": "#ffffff",
+            "primary-fixed-dim": "#ffb1c5",
+            "on-error-container": "#93000a",
+            "primary": "#a22556",
+            "on-tertiary-fixed-variant": "#65394b",
+            "tertiary-fixed-dim": "#f2b6cb",
+            "on-secondary-fixed": "#1a1c1c",
+            "primary-fixed": "#ffd9e1",
+            "secondary-container": "#e0dfdf",
+            "error-container": "#ffdad6",
+            "surface-container-low": "#f3f3f5",
+            "tertiary-container": "#946275",
+            "tertiary-fixed": "#ffd9e4",
+            "on-background": "#1a1c1d",
+            "on-surface-variant": "#5a4044",
+            "on-primary-fixed-variant": "#8b0e45",
+            "error": "#ba1a1a",
+            "on-secondary-fixed-variant": "#464747",
+            "on-error": "#ffffff",
+            "secondary": "#5e5e5f",
+            "secondary-fixed-dim": "#c7c6c6",
+            "outline": "#8e6f74",
+            "inverse-primary": "#ffb1c5",
+            "inverse-on-surface": "#f0f0f2",
+            "surface-variant": "#e2e2e4",
+            "on-secondary-container": "#626363",
+            "secondary-fixed": "#e3e2e2",
+            "on-primary": "#ffffff",
+            "surface": "#f9f9fb",
+            "surface-container-highest": "#e2e2e4",
+            "surface-tint": "#ab2c5d",
+            "surface-bright": "#f9f9fb"
+          },
+          fontFamily: {
+            "headline": ["Noto Serif", "serif"],
+            "body": ["Manrope", "sans-serif"],
+            "label": ["Manrope", "sans-serif"]
+          },
+          borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+        },
+      },
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+    }
+
+    .font-noto-serif {
+      font-family: 'Noto Serif', serif;
+    }
+
+    .glass-header {
+      background-color: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(20px);
+    }
+
+    .sidebar-shell,
+    .main-shell,
+    .panel-overlay,
+    .sidebar-copy,
+    .nav-label,
+    .sidebar-action-label {
+      transition: all 0.25s ease;
+    }
+
+    .panel-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 28, 29, 0.36);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 35;
+    }
+
+    @media (max-width: 1023px) {
+      .sidebar-shell {
+        transform: translateX(-100%);
+        width: min(18rem, 86vw);
+        box-shadow: 0 20px 40px rgba(26, 28, 29, 0.18);
+      }
+
+      body.sidebar-open .sidebar-shell {
+        transform: translateX(0);
+      }
+
+      body.sidebar-open .panel-overlay {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .main-shell {
+        margin-left: 0 !important;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      body.sidebar-collapsed .sidebar-shell {
+        width: 5.5rem;
+      }
+
+      body.sidebar-collapsed .main-shell {
+        margin-left: 5.5rem;
+      }
+
+      body.sidebar-collapsed .sidebar-copy,
+      body.sidebar-collapsed .nav-label,
+      body.sidebar-collapsed .sidebar-action-label {
+        opacity: 0;
+        width: 0;
+        margin: 0;
+        overflow: hidden;
+        pointer-events: none;
+        white-space: nowrap;
+      }
+
+      body.sidebar-collapsed .sidebar-link,
+      body.sidebar-collapsed .sidebar-footer-link,
+      body.sidebar-collapsed .sidebar-action,
+      body.sidebar-collapsed .sidebar-brand {
+        justify-content: center;
+      }
+
+      body.sidebar-collapsed .sidebar-link,
+      body.sidebar-collapsed .sidebar-footer-link {
+        padding-left: 0.875rem;
+        padding-right: 0.875rem;
+      }
+
+      body.sidebar-collapsed .active-link {
+        margin-left: 0.75rem;
+        margin-right: 0.75rem;
+        padding-left: 0.875rem;
+        border-radius: 9999px;
+      }
+
+      body.sidebar-collapsed .sidebar-section,
+      body.sidebar-collapsed .sidebar-footer {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-surface text-on-surface">
+  <!-- Sidebar Navigation -->
+  <aside id="panel-sidebar"
+    class="sidebar-shell h-screen w-64 fixed left-0 top-0 overflow-y-auto bg-slate-100 flex flex-col h-full py-6 font-manrope text-sm font-semibold tracking-wide z-40">
+    <!-- Brand Section -->
+    <div class="sidebar-brand sidebar-section px-8 mb-10 flex items-center gap-3">
+      <div class="w-11 h-11 rounded-2xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined">bakery_dining</span>
+      </div>
+      <div class="sidebar-copy min-w-0">
+        <h1 class="text-xl font-bold text-rose-900 font-noto-serif italic">ChocoRose</h1>
+        <p class="text-[10px] uppercase tracking-[0.2em] text-on-surface-variant opacity-60">Panel Admin</p>
+      </div>
+    </div>
+    <!-- Navigation Links -->
+    <nav class="flex-1 space-y-1">
+      <a class="sidebar-link active-link flex items-center gap-4 bg-white text-rose-700 rounded-l-full ml-4 pl-4 py-3 shadow-sm transition-transform duration-300"
+        href="./">
+        <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+        <span class="nav-label">Tablero</span>
+      </a>
+      <a class="sidebar-link flex items-center gap-4 text-slate-600 hover:text-rose-500 px-8 py-3 hover:translate-x-1 transition-transform duration-300"
+        href="../usuarios/">
+        <span class="material-symbols-outlined" data-icon="group">group</span>
+        <span class="nav-label">Usuarios</span>
+      </a>
+      <a class="sidebar-link flex items-center gap-4 text-slate-600 hover:text-rose-500 px-8 py-3 hover:translate-x-1 transition-transform duration-300"
+        href="../categorias/">
+        <span class="material-symbols-outlined" data-icon="category">category</span>
+        <span class="nav-label">Categorías</span>
+      </a>
+      <a class="sidebar-link flex items-center gap-4 text-slate-600 hover:text-rose-500 px-8 py-3 hover:translate-x-1 transition-transform duration-300"
+        href="../productos/">
+        <span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+        <span class="nav-label">Productos</span>
+      </a>
+      <a class="sidebar-link flex items-center gap-4 text-slate-600 hover:text-rose-500 px-8 py-3 hover:translate-x-1 transition-transform duration-300"
+        href="../reportes/">
+        <span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+        <span class="nav-label">Reportes</span>
+      </a>
+    </nav>
+    <!-- Sidebar Footer -->
+    <div class="sidebar-footer mt-auto px-4">
+      <button
+        class="sidebar-action w-full bg-primary text-on-primary py-3 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-rose-900/10 hover:opacity-90 transition-opacity mb-6">
+        <span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+        <span class="sidebar-action-label">Nuevo Lote</span>
+      </button>
+      <a class="sidebar-footer-link flex items-center gap-4 text-slate-600 hover:text-rose-500 px-8 py-3" href="../">
+        <span class="material-symbols-outlined" data-icon="logout">logout</span>
+        <span class="nav-label">Cerrar Sesión</span>
+      </a>
+    </div>
+  </aside>
+  <button class="panel-overlay lg:hidden" id="panel-overlay" type="button" aria-label="Cerrar menú lateral"></button>
+  <!-- Main Content Area -->
+  <main class="main-shell ml-64 min-h-screen">
+    <!-- Top Navigation Bar -->
+    <header
+      class="docked full-width top-0 sticky z-30 flex justify-between items-center w-full px-4 sm:px-6 lg:px-10 py-4 glass-header shadow-sm shadow-rose-900/5 gap-3">
+      <div class="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
+        <button aria-label="Abrir menú lateral" class="inline-flex lg:hidden items-center justify-center w-10 h-10 rounded-full bg-white/80 text-slate-600 shadow-sm" data-sidebar-toggle="mobile" type="button">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+        <button aria-label="Contraer menú lateral" class="hidden lg:inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/80 text-slate-600 shadow-sm" data-sidebar-toggle="desktop" type="button">
+          <span class="material-symbols-outlined">left_panel_close</span>
+        </button>
+        <div class="relative flex-1 max-w-xs sm:max-w-sm">
+          <span
+            class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant text-sm"
+            data-icon="search">search</span>
+          <input
+            class="bg-surface-container-highest border-none rounded-full py-2.5 pl-10 pr-4 text-xs sm:text-sm w-full focus:ring-1 focus:ring-surface-tint/30 transition-all font-body"
+            placeholder="Buscar..." type="text" />
+        </div>
+      </div>
+      <div class="flex items-center gap-2 sm:gap-4 lg:gap-6 shrink-0">
+        <div class="hidden sm:flex gap-2 lg:gap-4">
+          <button class="p-2 rounded-full hover:bg-rose-50/50 text-slate-500 transition-colors">
+            <span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+          </button>
+          <button class="p-2 rounded-full hover:bg-rose-50/50 text-slate-500 transition-colors">
+            <span class="material-symbols-outlined" data-icon="settings">settings</span>
+          </button>
+        </div>
+        <div class="flex items-center gap-3 sm:pl-4 lg:pl-6 sm:border-l border-outline-variant/20">
+          <div class="text-right hidden md:block">
+            <p class="text-xs font-bold text-on-surface">Elena Rose</p>
+            <p class="text-[10px] text-on-surface-variant font-medium">Chocolatero Principal</p>
+          </div>
+          <img alt="Admin Profile Avatar" class="w-10 h-10 rounded-full object-cover ring-2 ring-primary-fixed"
+            data-alt="Close up portrait of a professional chef"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBosKS38uPQC4mziY5MCefT71JUyFPTvum_qPiuHxH0znQK9vRpXrpdlNpMRvGfKvC1j59j_hrmbORYY0zY4_nGCkpsun2RzpBDY9PXZymL1PP7_DospjcA0G4otkoadkjJtyWNurhv4OIe5ueyhgtF-Kl3NS2DkXwcaBHMkh_vwIdFuIE0M_-j4si9EIJ8ZkLNHLhI25F92T_IN7RbLx3wgfX9I6e7BPh1VQyf8jOcK84zFOGthL2T8S9WEgftzJTqhblDvBNDZBAJ" />
+        </div>
+      </div>
+    </header>
+    <!-- Dashboard Canvas -->
+    <div class="p-4 sm:p-6 lg:p-10 space-y-8 lg:space-y-10">
+      <!-- Hero Stats / Metric Cards -->
+      <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Total Sales Card -->
+        <div
+          class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/10 group hover:bg-surface-container-high transition-all duration-300">
+          <div class="flex justify-between items-start mb-4">
+            <div class="p-2 rounded-lg bg-primary-fixed text-primary">
+              <span class="material-symbols-outlined" data-icon="payments">payments</span>
+            </div>
+            <span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-full">+12.4%</span>
+          </div>
+          <p class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider mb-1">Ventas Totales</p>
+          <h3 class="text-3xl font-noto-serif font-bold text-on-surface">$128,430</h3>
+        </div>
+        <!-- Orders Card -->
+        <div
+          class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/10 group hover:bg-surface-container-high transition-all duration-300">
+          <div class="flex justify-between items-start mb-4">
+            <div class="p-2 rounded-lg bg-secondary-fixed text-on-secondary-fixed">
+              <span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+            </div>
+            <span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-full">+3.2%</span>
+          </div>
+          <p class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider mb-1">Pedidos Activos</p>
+          <h3 class="text-3xl font-noto-serif font-bold text-on-surface">1,240</h3>
+        </div>
+        <!-- Customers Card -->
+        <div
+          class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/10 group hover:bg-surface-container-high transition-all duration-300">
+          <div class="flex justify-between items-start mb-4">
+            <div class="p-2 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed">
+              <span class="material-symbols-outlined" data-icon="star">star</span>
+            </div>
+            <span class="text-[10px] font-bold text-rose-600 bg-rose-50 px-2 py-1 rounded-full">-2.1%</span>
+          </div>
+          <p class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider mb-1">Nuevos Clientes</p>
+          <h3 class="text-3xl font-noto-serif font-bold text-on-surface">854</h3>
+        </div>
+        <!-- Inventory Value Card -->
+        <div
+          class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/10 group hover:bg-surface-container-high transition-all duration-300">
+          <div class="flex justify-between items-start mb-4">
+            <div class="p-2 rounded-lg bg-slate-200 text-slate-700">
+              <span class="material-symbols-outlined" data-icon="inventory">inventory</span>
+            </div>
+            <span class="text-[10px] font-bold text-slate-500 bg-slate-50 px-2 py-1 rounded-full">Estable</span>
+          </div>
+          <p class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider mb-1">Valor del Inventario</p>
+          <h3 class="text-3xl font-noto-serif font-bold text-on-surface">$45,200</h3>
+        </div>
+      </section>
+      <!-- Main Grid: Charts and Lists -->
+      <section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Sales Trends Chart Section (Bento Grid Style) -->
+        <div class="lg:col-span-2 bg-surface-container-lowest rounded-xl p-8 border border-outline-variant/10">
+          <div class="flex justify-between items-end mb-10">
+            <div>
+              <h2 class="text-2xl font-noto-serif font-bold text-on-surface">Tendencias de Ventas</h2>
+              <p class="text-sm text-on-surface-variant">Rendimiento de ingresos del último trimestre</p>
+            </div>
+            <div class="flex gap-2">
+              <button class="px-4 py-1.5 text-xs font-bold rounded-full bg-primary text-on-primary">Mensual</button>
+              <button
+                class="px-4 py-1.5 text-xs font-bold rounded-full bg-secondary-fixed text-on-secondary-fixed">Semanal</button>
+            </div>
+          </div>
+          <!-- Simplified Visual Chart Placeholder (Using Gradients) -->
+          <div class="relative h-[300px] w-full bg-slate-50/50 rounded-lg overflow-hidden">
+            <!-- Y Axis labels -->
+            <div
+              class="absolute left-4 top-4 bottom-8 flex flex-col justify-between text-[10px] text-slate-400 font-bold uppercase tracking-widest">
+              <span>$150k</span>
+              <span>$100k</span>
+              <span>$50k</span>
+              <span>$0</span>
+            </div>
+            <!-- The "Chart" Gradient Area -->
+            <div
+              class="absolute bottom-10 left-16 right-4 h-48 bg-gradient-to-t from-rose-100/50 to-transparent rounded-t-[100px] clip-path-sales"
+              style="clip-path: polygon(0 80%, 15% 60%, 30% 70%, 50% 30%, 70% 50%, 85% 20%, 100% 40%, 100% 100%, 0 100%);">
+            </div>
+            <!-- Chart Line -->
+            <svg class="absolute bottom-10 left-16 right-4 w-[calc(100%-80px)] h-48 overflow-visible">
+              <path d="M0 153.6 L100 115.2 L200 134.4 L333 57.6 L466 96 L566 38.4 L666 76.8" fill="none"
+                stroke="#a22556" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+              <circle cx="566" cy="38.4" fill="#a22556" r="5"></circle>
+            </svg>
+            <!-- X Axis labels -->
+            <div
+              class="absolute bottom-2 left-16 right-4 flex justify-between text-[10px] text-slate-400 font-bold uppercase tracking-widest">
+              <span>Ene</span>
+              <span>Feb</span>
+              <span>Mar</span>
+              <span>Abr</span>
+              <span>May</span>
+              <span>Jun</span>
+            </div>
+          </div>
+        </div>
+        <!-- Recent Activity List -->
+        <div class="bg-surface-container-low rounded-xl p-8 flex flex-col">
+          <h2 class="text-2xl font-noto-serif font-bold text-on-surface mb-6">Actividad Reciente</h2>
+          <div class="space-y-6 flex-1">
+            <!-- Activity Item 1 -->
+            <div class="flex gap-4 group cursor-default">
+              <div
+                class="w-10 h-10 rounded-full bg-white flex items-center justify-center shrink-0 border border-outline-variant/10 group-hover:bg-primary-fixed transition-colors">
+                <span class="material-symbols-outlined text-rose-800 text-lg"
+                  data-icon="local_shipping">local_shipping</span>
+              </div>
+              <div>
+                <p class="text-sm font-bold text-on-surface">Pedido #2841 Enviado</p>
+                <p class="text-xs text-on-surface-variant">Pralinés surtidos a Nueva York</p>
+                <p class="text-[10px] text-slate-400 font-bold mt-1">HACE 2 MINS</p>
+              </div>
+            </div>
+            <!-- Activity Item 2 -->
+            <div class="flex gap-4 group cursor-default">
+              <div
+                class="w-10 h-10 rounded-full bg-white flex items-center justify-center shrink-0 border border-outline-variant/10 group-hover:bg-primary-fixed transition-colors">
+                <span class="material-symbols-outlined text-rose-800 text-lg" data-icon="cake">cake</span>
+              </div>
+              <div>
+                <p class="text-sm font-bold text-on-surface">Nuevo Producto Agregado</p>
+                <p class="text-xs text-on-surface-variant">Trufa de Agua de Rosa (Caja de 12)</p>
+                <p class="text-[10px] text-slate-400 font-bold mt-1">HACE 45 MINS</p>
+              </div>
+            </div>
+            <!-- Activity Item 3 -->
+            <div class="flex gap-4 group cursor-default">
+              <div
+                class="w-10 h-10 rounded-full bg-white flex items-center justify-center shrink-0 border border-outline-variant/10 group-hover:bg-primary-fixed transition-colors">
+                <span class="material-symbols-outlined text-rose-800 text-lg" data-icon="person_add">person_add</span>
+              </div>
+              <div>
+                <p class="text-sm font-bold text-on-surface">Nuevo Cliente</p>
+                <p class="text-xs text-on-surface-variant">Julianne More se suscribió al boletín</p>
+                <p class="text-[10px] text-slate-400 font-bold mt-1">HACE 2 HORAS</p>
+              </div>
+            </div>
+            <!-- Activity Item 4 -->
+            <div class="flex gap-4 group cursor-default">
+              <div
+                class="w-10 h-10 rounded-full bg-white flex items-center justify-center shrink-0 border border-outline-variant/10 group-hover:bg-primary-fixed transition-colors">
+                <span class="material-symbols-outlined text-rose-800 text-lg" data-icon="inventory">inventory</span>
+              </div>
+              <div>
+                <p class="text-sm font-bold text-on-surface">Alerta de Inventario</p>
+                <p class="text-xs text-on-surface-variant">Cacao con Sal Marina bajo en stock (20 unidades)</p>
+                <p class="text-[10px] text-slate-400 font-bold mt-1">HACE 4 HORAS</p>
+              </div>
+            </div>
+          </div>
+          <button class="mt-8 text-xs font-bold text-primary uppercase tracking-widest hover:underline text-center">Ver
+            Toda la Actividad</button>
+        </div>
+      </section>
+      <!-- Flavor Chips / Categories Quick Access -->
+      <section class="space-y-4">
+        <div class="flex justify-between items-center">
+          <h2 class="text-xl font-noto-serif font-bold text-on-surface">Categorías Principales</h2>
+          <a class="text-xs font-bold text-on-surface-variant hover:text-primary transition-colors" href="../categorias/">Gestionar
+            Todo</a>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <span
+            class="bg-tertiary-fixed text-on-tertiary-fixed px-6 py-2 rounded-full text-xs font-bold shadow-sm cursor-pointer hover:bg-tertiary-fixed-dim transition-colors">Colección
+            Oscura</span>
+          <span
+            class="bg-primary-fixed text-on-primary-fixed px-6 py-2 rounded-full text-xs font-bold shadow-sm cursor-pointer hover:bg-primary-fixed-dim transition-colors">Infusiones
+            de Rosa</span>
+          <span
+            class="bg-secondary-fixed text-on-secondary-fixed px-6 py-2 rounded-full text-xs font-bold shadow-sm cursor-pointer hover:bg-secondary-container transition-colors">Cajas de
+            Trufas</span>
+          <span
+            class="bg-tertiary-fixed text-on-tertiary-fixed px-6 py-2 rounded-full text-xs font-bold shadow-sm cursor-pointer hover:bg-tertiary-fixed-dim transition-colors">Regalos
+            de Temporada</span>
+          <span
+            class="bg-slate-200 text-slate-700 px-6 py-2 rounded-full text-xs font-bold shadow-sm cursor-pointer hover:bg-slate-300 transition-colors">Ediciones
+            Hoja de Plata</span>
+        </div>
+      </section>
+      <!-- Product Showcase Grid -->
+      <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pb-20">
+        <!-- Product Card 1 -->
+        <div
+          class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm border border-outline-variant/10 group">
+          <div class="h-40 bg-slate-100 overflow-hidden">
+            <img alt="Rose Petal Chocolate"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              data-alt="Dark chocolate bar topped with dried rose petals"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQ3Q7Z0rC6XTQb50GpIxpHrkMYBujTEOvujqOxsSFLV9Yaz4oDRAcJmde2VpVz0fyqAwqkRqZwydupWQO36Jgz-8iR-ZUsrflvXmX_SNsVA0ot2nnrBAH3MP2r2GLDSlgcz23s0fX74gRfCtE_zg--gopCinE1MERG52d3MhJ4y8POZ2yGwwbJoKOcJmQ46whcp8lVnHJjU0A0UjiTl-LCj99HuUhBgYWbKUDhGIZb5xjR_OBrnjMbNrMyOwelzmWEqxlZzSKTnw48" />
+          </div>
+          <div class="p-4">
+            <div class="flex justify-between items-start mb-2">
+              <h4 class="text-sm font-bold text-on-surface">Rose Petal Dark</h4>
+              <span class="text-xs font-bold text-on-surface-variant">$24.00</span>
+            </div>
+            <div class="flex items-center gap-2 mb-4">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">En Stock:
+                142</span>
+            </div>
+            <div class="flex gap-2">
+              <button
+                class="flex-1 bg-secondary-fixed text-[10px] font-bold py-2 rounded-lg hover:bg-secondary-container transition-colors">Editar</button>
+              <button
+                class="flex-1 border border-outline-variant/20 text-[10px] font-bold py-2 rounded-lg hover:bg-rose-50 transition-colors">Vista Previa</button>
+            </div>
+          </div>
+        </div>
+        <!-- Product Card 2 -->
+        <div
+          class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm border border-outline-variant/10 group">
+          <div class="h-40 bg-slate-100 overflow-hidden">
+            <img alt="Silver Leaf Truffle"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              data-alt="Luxury chocolate truffles in a silver gift box"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrZF97nQivnxa9fjlungUWLxo4I2XHANy7M7rhcXJZ7SnGSjaOELVNmBhW_Y-WAHVTKwDxqGsoh0yyXXiQKbXMJbBTAokyHi9H8KDy7Wq8v_CYlNfemDwyIU10PXzdosBm4wE5VcV0PtNmy5ZEsI3NX9xD9ciL2MRdqkCxZqQK3C_aZG4xw511JVb4OZEzCfSF-A7kuJs93nSjqn_Gb3lwG9GbpheMX9Him3e_Qet9f3aqyjaUGH7kVoJFU8ayDlJbCwqTJFw0Ks6X" />
+          </div>
+          <div class="p-4">
+            <div class="flex justify-between items-start mb-2">
+              <h4 class="text-sm font-bold text-on-surface">Silver Leaf Truffle</h4>
+              <span class="text-xs font-bold text-on-surface-variant">$48.00</span>
+            </div>
+            <div class="flex items-center gap-2 mb-4">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">En Stock: 86</span>
+            </div>
+            <div class="flex gap-2">
+              <button
+                class="flex-1 bg-secondary-fixed text-[10px] font-bold py-2 rounded-lg hover:bg-secondary-container transition-colors">Editar</button>
+              <button
+                class="flex-1 border border-outline-variant/20 text-[10px] font-bold py-2 rounded-lg hover:bg-rose-50 transition-colors">Vista Previa</button>
+            </div>
+          </div>
+        </div>
+        <!-- Product Card 3 -->
+        <div
+          class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm border border-outline-variant/10 group">
+          <div class="h-40 bg-slate-100 overflow-hidden">
+            <img alt="Raspberry Ganache"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              data-alt="Pink ganache filling inside a dark chocolate shell"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYVHFFsmtMXVS_I1CBtxVm680F4lEOiZsLo8qQ1eibA8QjXuFykCD9uoK1azOjw0vzapfN_nMkiJoyuj3OPXktTowt6o-ewSKJfo93s_ezGUweoSsnkZPCQ6nYEP69ns3YV5LHKeyhzNZ4GlBcqQ92qmQwOCxCF68JaMia8EheKuo_Uw4zXMI7F0EdpoJMGfedk24CkGle27_Jsa2ySqpW13A4kjCBbmbCfQ3Kk_PCWCVXghoCd5-KZc5MC74lxENgP4GoMxXWqX5C" />
+          </div>
+          <div class="p-4">
+            <div class="flex justify-between items-start mb-2">
+              <h4 class="text-sm font-bold text-on-surface">Raspberry Heart</h4>
+              <span class="text-xs font-bold text-on-surface-variant">$18.00</span>
+            </div>
+            <div class="flex items-center gap-2 mb-4">
+              <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+              <span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">Stock Bajo:
+                12</span>
+            </div>
+            <div class="flex gap-2">
+              <button
+                class="flex-1 bg-secondary-fixed text-[10px] font-bold py-2 rounded-lg hover:bg-secondary-container transition-colors">Editar</button>
+              <button
+                class="flex-1 border border-outline-variant/20 text-[10px] font-bold py-2 rounded-lg hover:bg-rose-50 transition-colors">Vista Previa</button>
+            </div>
+          </div>
+        </div>
+        <!-- Product Card 4 -->
+        <div
+          class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm border border-outline-variant/10 group">
+          <div class="h-40 bg-slate-100 overflow-hidden">
+            <img alt="White Cocoa Butter"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              data-alt="Artisanal white chocolate bars with gold leaf"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1P_pVf5eJZaRNtQsvqK6pg_Fjk6mLj6GloUOE3ozMcOYCq75yk2j9wNr5eIYyeFEyxcUbmbgNRo_40vlzpbSN_MVK_5E_x_oQHJBcJb0u9t3eIlqvEJu297XKYQW535-C2vBFETxiu-Fp9SnR53ATCTx2NQcINzvPlr0OVs8Krs3xmir4c9TVObaaub-22J2KERhvd2fbg7KcDEMM1dppJ4sFR5DbaWp4NPr-zkpoiyikYDkDUXjwrth6mgIssmd-NLailUtGKWJS" />
+          </div>
+          <div class="p-4">
+            <div class="flex justify-between items-start mb-2">
+              <h4 class="text-sm font-bold text-on-surface">White Gold Bar</h4>
+              <span class="text-xs font-bold text-on-surface-variant">$32.00</span>
+            </div>
+            <div class="flex items-center gap-2 mb-4">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">En Stock:
+                215</span>
+            </div>
+            <div class="flex gap-2">
+              <button
+                class="flex-1 bg-secondary-fixed text-[10px] font-bold py-2 rounded-lg hover:bg-secondary-container transition-colors">Editar</button>
+              <button
+                class="flex-1 border border-outline-variant/20 text-[10px] font-bold py-2 rounded-lg hover:bg-rose-50 transition-colors">Vista Previa</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script>
+  (function () {
+    const body = document.body;
+    const overlay = document.getElementById('panel-overlay');
+    const mobileToggle = document.querySelector('[data-sidebar-toggle="mobile"]');
+    const desktopToggle = document.querySelector('[data-sidebar-toggle="desktop"]');
+    const desktopIcon = desktopToggle ? desktopToggle.querySelector('.material-symbols-outlined') : null;
+
+    function syncDesktopIcon() {
+      if (!desktopIcon) {
+        return;
+      }
+
+      desktopIcon.textContent = body.classList.contains('sidebar-collapsed') ? 'left_panel_open' : 'left_panel_close';
+    }
+
+    function closeMobileSidebar() {
+      body.classList.remove('sidebar-open');
+    }
+
+    if (mobileToggle) {
+      mobileToggle.addEventListener('click', function () {
+        body.classList.toggle('sidebar-open');
+      });
+    }
+
+    if (desktopToggle) {
+      desktopToggle.addEventListener('click', function () {
+        body.classList.toggle('sidebar-collapsed');
+        syncDesktopIcon();
+      });
+    }
+
+    if (overlay) {
+      overlay.addEventListener('click', closeMobileSidebar);
+    }
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth >= 1024) {
+        closeMobileSidebar();
+      }
+    });
+
+    syncDesktopIcon();
+  }());
+  </script>
+</body>
+
+</html>

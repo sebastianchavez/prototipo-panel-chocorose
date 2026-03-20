@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ChocoRose Admin - Gestion de Usuarios</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,900&amp;family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "background": "#f9f9fb",
+              "on-primary-container": "#fff2f4",
+              "surface-container-high": "#e8e8ea",
+              "tertiary": "#794a5c",
+              "outline-variant": "#e3bdc3",
+              "on-primary-fixed": "#3f001b",
+              "on-surface": "#1a1c1d",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-container": "#fff3f5",
+              "surface-container": "#eeeef0",
+              "inverse-surface": "#2f3132",
+              "surface-dim": "#d9dadc",
+              "on-tertiary-fixed": "#330f1f",
+              "on-secondary": "#ffffff",
+              "primary-container": "#c33f6f",
+              "on-tertiary": "#ffffff",
+              "primary-fixed-dim": "#ffb1c5",
+              "on-error-container": "#93000a",
+              "primary": "#a22556",
+              "on-tertiary-fixed-variant": "#65394b",
+              "tertiary-fixed-dim": "#f2b6cb",
+              "on-secondary-fixed": "#1a1c1c",
+              "primary-fixed": "#ffd9e1",
+              "secondary-container": "#e0dfdf",
+              "error-container": "#ffdad6",
+              "surface-container-low": "#f3f3f5",
+              "tertiary-container": "#946275",
+              "tertiary-fixed": "#ffd9e4",
+              "on-background": "#1a1c1d",
+              "on-surface-variant": "#5a4044",
+              "on-primary-fixed-variant": "#8b0e45",
+              "error": "#ba1a1a",
+              "on-secondary-fixed-variant": "#464747",
+              "on-error": "#ffffff",
+              "secondary": "#5e5e5f",
+              "secondary-fixed-dim": "#c7c6c6",
+              "outline": "#8e6f74",
+              "inverse-primary": "#ffb1c5",
+              "inverse-on-surface": "#f0f0f2",
+              "surface-variant": "#e2e2e4",
+              "on-secondary-container": "#626363",
+              "secondary-fixed": "#e3e2e2",
+              "on-primary": "#ffffff",
+              "surface": "#f9f9fb",
+              "surface-container-highest": "#e2e2e4",
+              "surface-tint": "#ab2c5d",
+              "surface-bright": "#f9f9fb"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Manrope"],
+              "label": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Manrope', sans-serif; }
+        h1, h2, h3 { font-family: 'Noto Serif', serif; }
+
+    .sidebar-shell,
+    .main-shell,
+    .panel-overlay,
+    .sidebar-copy,
+    .nav-label,
+    .sidebar-action-label {
+      transition: all 0.25s ease;
+    }
+
+    .panel-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 28, 29, 0.36);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 35;
+    }
+
+    @media (max-width: 1023px) {
+      .sidebar-shell {
+        transform: translateX(-100%);
+        width: min(18rem, 86vw);
+        box-shadow: 0 20px 40px rgba(26, 28, 29, 0.18);
+      }
+
+      body.sidebar-open .sidebar-shell {
+        transform: translateX(0);
+      }
+
+      body.sidebar-open .panel-overlay {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .main-shell {
+        margin-left: 0 !important;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      body.sidebar-collapsed .sidebar-shell {
+        width: 5.5rem;
+      }
+
+      body.sidebar-collapsed .main-shell {
+        margin-left: 5.5rem;
+      }
+
+      body.sidebar-collapsed .sidebar-copy,
+      body.sidebar-collapsed .nav-label,
+      body.sidebar-collapsed .sidebar-action-label {
+        opacity: 0;
+        width: 0;
+        margin: 0;
+        overflow: hidden;
+        pointer-events: none;
+        white-space: nowrap;
+      }
+
+      body.sidebar-collapsed .sidebar-link,
+      body.sidebar-collapsed .sidebar-footer-link,
+      body.sidebar-collapsed .sidebar-action,
+      body.sidebar-collapsed .sidebar-brand {
+        justify-content: center;
+      }
+
+      body.sidebar-collapsed .sidebar-link,
+      body.sidebar-collapsed .sidebar-footer-link {
+        padding-left: 0.875rem;
+        padding-right: 0.875rem;
+      }
+
+      body.sidebar-collapsed .active-link {
+        margin-left: 0.75rem;
+        margin-right: 0.75rem;
+        padding-left: 0.875rem;
+        border-radius: 9999px;
+      }
+    }
+    </style>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen">
+<!-- SideNavBar -->
+<aside id="panel-sidebar" class="sidebar-shell h-screen w-64 fixed left-0 top-0 overflow-y-auto bg-slate-100 dark:bg-slate-950 flex flex-col py-6 z-40">
+<div class="sidebar-brand px-8 mb-10 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-white" data-icon="bakery_dining">bakery_dining</span>
+</div>
+<div class="sidebar-copy">
+<h2 class="text-xl font-bold text-rose-900 dark:text-rose-100 font-headline italic">Atelier Admin</h2>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Chocolatero Principal</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col space-y-1">
+<a class="sidebar-link text-slate-600 dark:text-slate-400 hover:text-rose-500 px-8 py-3 flex items-center gap-4 hover:translate-x-1 transition-transform duration-300 font-manrope text-sm font-semibold tracking-wide" href="../dashboard/">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="nav-label">Tablero</span>
+</a>
+<a class="sidebar-link active-link bg-white dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 rounded-l-full ml-4 pl-4 py-3 shadow-sm flex items-center gap-4 transition-transform duration-300 font-manrope text-sm font-semibold tracking-wide" href="./">
+<span class="material-symbols-outlined" data-icon="group" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="nav-label">Usuarios</span>
+</a>
+<a class="sidebar-link text-slate-600 dark:text-slate-400 hover:text-rose-500 px-8 py-3 flex items-center gap-4 hover:translate-x-1 transition-transform duration-300 font-manrope text-sm font-semibold tracking-wide" href="../categorias/">
+<span class="material-symbols-outlined" data-icon="category">category</span>
+<span class="nav-label">Categorias</span>
+</a>
+<a class="sidebar-link text-slate-600 dark:text-slate-400 hover:text-rose-500 px-8 py-3 flex items-center gap-4 hover:translate-x-1 transition-transform duration-300 font-manrope text-sm font-semibold tracking-wide" href="../productos/">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="nav-label">Productos</span>
+</a>
+<a class="sidebar-link text-slate-600 dark:text-slate-400 hover:text-rose-500 px-8 py-3 flex items-center gap-4 hover:translate-x-1 transition-transform duration-300 font-manrope text-sm font-semibold tracking-wide" href="../reportes/">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+<span class="nav-label">Reportes</span>
+</a>
+</nav>
+<div class="sidebar-footer mt-auto pt-6 border-t border-outline-variant/10 px-8">
+<button class="sidebar-action w-full bg-primary text-white py-3 rounded-xl font-bold text-sm shadow-md shadow-primary/20 flex items-center justify-center gap-2 hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+<span class="sidebar-action-label">Nuevo Lote</span>
+            </button>
+    <a class="sidebar-footer-link text-slate-600 dark:text-slate-400 hover:text-rose-500 py-6 flex items-center gap-4 font-manrope text-sm font-semibold tracking-wide" href="../">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+    <span class="nav-label">Cerrar sesion</span>
+</a>
+</div>
+</aside>
+<button class="panel-overlay lg:hidden" id="panel-overlay" type="button" aria-label="Cerrar menú lateral"></button>
+<!-- Main Canvas -->
+<main class="main-shell ml-64 flex-1 flex flex-col min-h-screen bg-surface">
+<!-- TopNavBar -->
+<header class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-md sticky top-0 z-30 flex justify-between items-center w-full px-4 sm:px-6 lg:px-8 py-4 shadow-sm shadow-rose-900/5 gap-3">
+<div class="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
+<button aria-label="Abrir menú lateral" class="inline-flex lg:hidden items-center justify-center w-10 h-10 rounded-full bg-white/80 text-slate-600 shadow-sm" data-sidebar-toggle="mobile" type="button"><span class="material-symbols-outlined">menu</span></button>
+<button aria-label="Contraer menú lateral" class="hidden lg:inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/80 text-slate-600 shadow-sm" data-sidebar-toggle="desktop" type="button"><span class="material-symbols-outlined">left_panel_close</span></button>
+<h1 class="font-noto-serif font-bold text-2xl text-rose-800 dark:text-rose-300 italic">Gestion de Usuarios</h1>
+<div class="relative hidden md:block flex-1 max-w-sm lg:max-w-md">
+<input class="w-full bg-surface-container-highest border-none rounded-full py-2.5 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary/20 focus:bg-white transition-all" placeholder="Buscar usuarios..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-2 text-slate-400 text-lg" data-icon="search">search</span>
+</div>
+</div>
+<div class="flex items-center gap-2 sm:gap-4 shrink-0">
+<button class="p-2 text-slate-500 hover:bg-rose-50/50 rounded-full transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-rose-50/50 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant/30 mx-2"></div>
+<div class="flex items-center gap-3">
+<img alt="Admin Profile Avatar" class="w-9 h-9 rounded-full object-cover border-2 border-primary-fixed" data-alt="Professional female admin profile portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAd87YP7xvHuvSPScmHlW-pSMG7pnDLO9rcm3OWSOeyokPFZJUl7cqp3WjwVvNmlfxJNr0DC-dJfGBBIveKlxzvUTnzDfQnpsMX7uYuDaZaS-j-CDt1pH-kH7kVR3GPT7zKo0Fs-rQ2wy13_17qGngqMmZk3x0QPPXLGnWzVJk3b8CzDyWN_t6mfCeevxf8YB5yC6bGiSUAFKV3LWSSxCL95sOtaktugclAKVt9Z5BwWMR9Vt40EGWbSdhwyz811tH7Lsd7EzclnfB"/>
+<div class="hidden md:block">
+<p class="text-xs font-bold text-on-surface leading-none">Elena Thorne</p>
+<p class="text-[10px] text-on-surface-variant">Propietaria y Curadora</p>
+</div>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<div class="p-4 sm:p-6 lg:p-8">
+<!-- Breadcrumbs & Actions -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+<div>
+<nav class="flex text-xs font-bold text-on-surface-variant gap-2 mb-2 uppercase tracking-tighter">
+<span class="hover:text-primary cursor-pointer">Tablero</span>
+<span class="text-outline-variant">/</span>
+<span class="text-primary">Directorio de Usuarios</span>
+</nav>
+<h2 class="text-4xl font-headline font-black text-on-surface">Equipo del Panel</h2>
+<p class="text-on-surface-variant font-medium mt-1">Administra artesanos y personal logistico del panel de ChocoRose.</p>
+</div>
+<button class="bg-primary hover:bg-primary-container text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 shadow-lg shadow-primary/20 transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+          Nuevo Usuario
+                </button>
+</div>
+<!-- Bento Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-10">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-l-4 border-primary">
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">Total de Personal</p>
+<h3 class="text-3xl font-headline font-bold text-on-surface">128</h3>
+<p class="text-xs text-green-600 mt-2 flex items-center gap-1 font-bold">
+<span class="material-symbols-outlined text-xs" data-icon="trending_up">trending_up</span>
+                        +4 este mes
+                    </p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-l-4 border-secondary-fixed">
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">Usuarios Activos</p>
+<h3 class="text-3xl font-headline font-bold text-on-surface">42</h3>
+<p class="text-xs text-on-surface-variant mt-2 font-medium">Operacion diaria</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-l-4 border-tertiary-fixed">
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">Accesos Pendientes</p>
+<h3 class="text-3xl font-headline font-bold text-on-surface">07</h3>
+<p class="text-xs text-rose-600 mt-2 flex items-center gap-1 font-bold">
+<span class="material-symbols-outlined text-xs" data-icon="schedule">schedule</span>
+                        Requiere revision
+                    </p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-l-4 border-on-secondary-fixed">
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">Sesion Promedio</p>
+<h3 class="text-3xl font-headline font-bold text-on-surface">5.2h</h3>
+<p class="text-xs text-on-surface-variant mt-2 font-medium">Gestion diaria</p>
+</div>
+</div>
+<!-- Table Section -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-secondary-fixed/30 text-on-secondary-fixed border-b border-outline-variant/10">
+<th class="px-6 py-5 font-headline font-bold uppercase tracking-widest text-[11px]">Usuario</th>
+<th class="px-6 py-5 font-headline font-bold uppercase tracking-widest text-[11px]">Correo Electronico</th>
+<th class="px-6 py-5 font-headline font-bold uppercase tracking-widest text-[11px]">Rol de Acceso</th>
+<th class="px-6 py-5 font-headline font-bold uppercase tracking-widest text-[11px]">Estado</th>
+<th class="px-6 py-5 font-headline font-bold uppercase tracking-widest text-[11px] text-right">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Team member" class="w-10 h-10 rounded-full object-cover" data-alt="Male artisan with short hair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDSyLP5lGDVpS6vHY9q1SldtUOY4s2eWNr7x4Qc4ORKFKbuRyQK7cfudOe0J4hsK-mC6hoxQeU6U6MkH_Wv5k0eDRz7FlsBmPT8j64DfCcKZz1zIlBuKHTitH1jta_QGFjYaz9CmpJyZMw1qAeYhpxyW_vznrtpXKTugL2pid2iz9W19yS3V1itsczZqo28t6Gg0Ii3coLITpb6BMPSvYGOn1v66Gm3VTsRyjyXBH8Zwh45QC6c1RWkVb0AWTF8Ikxb4yxROrwx82V"/>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></div>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Julian Rossi</p>
+<p class="text-xs text-on-surface-variant">Se unio en feb 2024</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm font-medium text-on-surface-variant italic">julian.rossi@chocorose.at</p>
+</td>
+<td class="px-6 py-4">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest">Administrador</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+<span class="text-xs font-bold text-on-surface uppercase tracking-tighter">Activo</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-40 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-secondary-fixed rounded-lg text-secondary transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="edit">edit</span>
+</button>
+<button class="p-2 hover:bg-error-container rounded-lg text-error transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Team member" class="w-10 h-10 rounded-full object-cover" data-alt="Female team member portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCitG4F5gB5LKF3s7lI4D0BvA2MJHlAdcNZkTt6q-dnA_xIZOpXU_NztzAgQ1cCkA8OXDxp0P9b9F3k5EaBo1vXX7gyLHRoOQKG-jS6gg2XUnXGIGQjl3SHXOSWCJpGTjvGu0hYMgwQj02YMr0WpF0O1IHk8SWeaqmUDPFGXRXHXKoUglsYYr9EHauuS3PaKFwj2BDwzLO93na9nQspv-vAiMm2tesvDzq3qFUc1_avmTvC5TZBICcBEhuTpVjVgYNRBvjNT3-mHdx4"/>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></div>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Sophia Chen</p>
+<p class="text-xs text-on-surface-variant">Se unio en ene 2024</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm font-medium text-on-surface-variant italic">s.chen@chocorose.at</p>
+</td>
+<td class="px-6 py-4">
+<span class="bg-primary-fixed text-on-primary-fixed-variant px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest">Gerente</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+<span class="text-xs font-bold text-on-surface uppercase tracking-tighter">Activo</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-40 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-secondary-fixed rounded-lg text-secondary transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="edit">edit</span>
+</button>
+<button class="p-2 hover:bg-error-container rounded-lg text-error transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Team member" class="w-10 h-10 rounded-full object-cover" data-alt="Male logistics specialist" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfvls3GiYvkRfccv8cv3NtJ9HC_g34Cc4L2mLljKOuyZtra6BMfzsaLYpQlx4SScHorB-BP3ruGCy_3qCE-2W6OG8Q5PsbilmH7TsBxHetlqrE2gglunx6EszFAGHgoE0kdPmlqhq-mJ0eIKJABuS6GDAQCFuH8nMK_BBD-Jca8VBC0ezNEOxXDpLEKvsC8EU-Qk6O6kBS9_Q2tjjOxOyAMiAwFqAgHIBy5DNU6bWBgaOlX669KtRdSYit9ZMm3Td8yN5jre9VnJnN"/>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-slate-300 border-2 border-white rounded-full"></div>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Marcus Weber</p>
+<p class="text-xs text-on-surface-variant">Se unio en nov 2023</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm font-medium text-on-surface-variant italic">m.weber@chocorose.at</p>
+</td>
+<td class="px-6 py-4">
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest">Logistica</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-tighter">Ausente</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-40 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-secondary-fixed rounded-lg text-secondary transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="edit">edit</span>
+</button>
+<button class="p-2 hover:bg-error-container rounded-lg text-error transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Team member" class="w-10 h-10 rounded-full object-cover" data-alt="Female head of quality" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgYd0_RYTIbKNmaQ1OTn_sDn6BOd2QsCYHrmEMtm4XNtD_VVpSzEQ-5u519f1SXAltUuGgR2TcgRv5dnRch7ts9PboAfRklq3h776C8oSNYR_JyfgIq0stjciOC0LoEcIGpZWymjNzdsDaCan_brk-pgPNwO2miR1jQNaXD2zm3Kix1R_LPrZ5swIpOZpJaEaIifYgwKmjR5KHaZUMXh62-PnHm9-8HiMNVbxNgEeinblbAm8JLbhQqBl9IpJmmAZNrADYDjOfgklX"/>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-error border-2 border-white rounded-full"></div>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Isla Vance</p>
+<p class="text-xs text-on-surface-variant">Se unio en dic 2023</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm font-medium text-on-surface-variant italic">i.vance@chocorose.at</p>
+</td>
+<td class="px-6 py-4">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest">Control de Calidad</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+<span class="text-xs font-bold text-error uppercase tracking-tighter">Desactivado</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-40 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-secondary-fixed rounded-lg text-secondary transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="edit">edit</span>
+</button>
+<button class="p-2 hover:bg-error-container rounded-lg text-error transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-4 bg-surface-container-low/50 border-t border-outline-variant/10 flex items-center justify-between">
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-tighter">Mostrando 1 a 4 de 128 usuarios</p>
+<div class="flex gap-2">
+<button class="p-2 rounded-lg bg-white border border-outline-variant/20 hover:bg-primary-fixed transition-colors disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="px-3 py-1 rounded-lg bg-primary text-white text-xs font-bold">1</button>
+<button class="px-3 py-1 rounded-lg bg-white border border-outline-variant/20 hover:bg-primary-fixed text-xs font-bold transition-colors">2</button>
+<button class="px-3 py-1 rounded-lg bg-white border border-outline-variant/20 hover:bg-primary-fixed text-xs font-bold transition-colors">3</button>
+<button class="p-2 rounded-lg bg-white border border-outline-variant/20 hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Decoration -->
+<footer class="mt-auto p-8 opacity-20 pointer-events-none flex justify-end">
+<span class="material-symbols-outlined text-9xl text-primary transform rotate-12" data-icon="temp_preferences_custom">temp_preferences_custom</span>
+</footer>
+</main>
+<!-- FAB for quick actions (Contextual) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-white rounded-full shadow-2xl shadow-primary/40 flex items-center justify-center hover:scale-110 transition-transform md:hidden">
+<span class="material-symbols-outlined text-2xl" data-icon="person_add">person_add</span>
+</button>
+<script>
+  (function () {
+    const body = document.body;
+    const overlay = document.getElementById('panel-overlay');
+    const mobileToggle = document.querySelector('[data-sidebar-toggle="mobile"]');
+    const desktopToggle = document.querySelector('[data-sidebar-toggle="desktop"]');
+    const desktopIcon = desktopToggle ? desktopToggle.querySelector('.material-symbols-outlined') : null;
+
+    function syncDesktopIcon() {
+      if (!desktopIcon) {
+        return;
+      }
+
+      desktopIcon.textContent = body.classList.contains('sidebar-collapsed') ? 'left_panel_open' : 'left_panel_close';
+    }
+
+    function closeMobileSidebar() {
+      body.classList.remove('sidebar-open');
+    }
+
+    if (mobileToggle) {
+      mobileToggle.addEventListener('click', function () {
+        body.classList.toggle('sidebar-open');
+      });
+    }
+
+    if (desktopToggle) {
+      desktopToggle.addEventListener('click', function () {
+        body.classList.toggle('sidebar-collapsed');
+        syncDesktopIcon();
+      });
+    }
+
+    if (overlay) {
+      overlay.addEventListener('click', closeMobileSidebar);
+    }
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth >= 1024) {
+        closeMobileSidebar();
+      }
+    });
+
+    syncDesktopIcon();
+  }());
+</script>
+</body></html>

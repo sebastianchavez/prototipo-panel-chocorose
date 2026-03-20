@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>ChocoRose Admin | Gestion de Productos</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,900&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap"
+    rel="stylesheet" />
+  <!-- Material Symbols -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "background": "#f9f9fb",
+            "on-primary-container": "#fff2f4",
+            "surface-container-high": "#e8e8ea",
+            "tertiary": "#794a5c",
+            "outline-variant": "#e3bdc3",
+            "on-primary-fixed": "#3f001b",
+            "on-surface": "#1a1c1d",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-container": "#fff3f5",
+            "surface-container": "#eeeef0",
+            "inverse-surface": "#2f3132",
+            "surface-dim": "#d9dadc",
+            "on-tertiary-fixed": "#330f1f",
+            "on-secondary": "#ffffff",
+            "primary-container": "#c33f6f",
+            "on-tertiary": "#ffffff",
+            "primary-fixed-dim": "#ffb1c5",
+            "on-error-container": "#93000a",
+            "primary": "#a22556",
+            "on-tertiary-fixed-variant": "#65394b",
+            "tertiary-fixed-dim": "#f2b6cb",
+            "on-secondary-fixed": "#1a1c1c",
+            "primary-fixed": "#ffd9e1",
+            "secondary-container": "#e0dfdf",
+            "error-container": "#ffdad6",
+            "surface-container-low": "#f3f3f5",
+            "tertiary-container": "#946275",
+            "tertiary-fixed": "#ffd9e4",
+            "on-background": "#1a1c1d",
+            "on-surface-variant": "#5a4044",
+            "on-primary-fixed-variant": "#8b0e45",
+            "error": "#ba1a1a",
+            "on-secondary-fixed-variant": "#464747",
+            "on-error": "#ffffff",
+            "secondary": "#5e5e5f",
+            "secondary-fixed-dim": "#c7c6c6",
+            "outline": "#8e6f74",
+            "inverse-primary": "#ffb1c5",
+            "inverse-on-surface": "#f0f0f2",
+            "surface-variant": "#e2e2e4",
+            "on-secondary-container": "#626363",
+            "secondary-fixed": "#e3e2e2",
+            "on-primary": "#ffffff",
+            "surface": "#f9f9fb",
+            "surface-container-highest": "#e2e2e4",
+            "surface-tint": "#ab2c5d",
+            "surface-bright": "#f9f9fb"
+          },
+          fontFamily: {
+            "headline": ["Noto Serif"],
+            "body": ["Manrope"],
+            "label": ["Manrope"]
+          },
+          borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+        },
+      },
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+      background-color: #f9f9fb;
+    }
+
+    .headline-font {
+      font-family: 'Noto Serif', serif;
+    }
+
+    .sidebar-shell,
+    .main-shell,
+    .panel-overlay,
+    .sidebar-copy,
+    .nav-label,
+    .sidebar-action-label {
+      transition: all 0.25s ease;
+    }
+
+    .panel-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 28, 29, 0.36);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 35;
+    }
+
+    @media (max-width: 1023px) {
+      .sidebar-shell {
+        transform: translateX(-100%);
+        width: min(18rem, 86vw);
+        box-shadow: 0 20px 40px rgba(26, 28, 29, 0.18);
+      }
+
+      body.sidebar-open .sidebar-shell {
+        transform: translateX(0);
+      }
+
+      body.sidebar-open .panel-overlay {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .main-shell {
+        margin-left: 0 !important;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      body.sidebar-collapsed .sidebar-shell {
+        width: 5.5rem;
+      }
+
+      body.sidebar-collapsed .main-shell {
+        margin-left: 5.5rem;
+      }
+
+      body.sidebar-collapsed .sidebar-copy,
+      body.sidebar-collapsed .nav-label,
+      body.sidebar-collapsed .sidebar-action-label {
+        opacity: 0;
+        width: 0;
+        margin: 0;
+        overflow: hidden;
+        pointer-events: none;
+        white-space: nowrap;
+      }
+
+      body.sidebar-collapsed .sidebar-link,
+      body.sidebar-collapsed .sidebar-footer-link,
+      body.sidebar-collapsed .sidebar-action,
+      body.sidebar-collapsed .sidebar-brand {
+        justify-content: center;
+      }
+
+      body.sidebar-collapsed .sidebar-link,
+      body.sidebar-collapsed .sidebar-footer-link {
+        padding-left: 0.875rem;
+        padding-right: 0.875rem;
+      }
+
+      body.sidebar-collapsed .active-link {
+        margin-left: 0.75rem;
+        margin-right: 0.75rem;
+        padding-left: 0.875rem;
+        border-radius: 9999px;
+      }
+
+      body.sidebar-collapsed .sidebar-section,
+      body.sidebar-collapsed .sidebar-footer {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+      }
+    }
+  </style>
+</head>
+
+<body class="text-on-surface bg-background">
+  <!-- Sidebar Navigation -->
+  <aside id="panel-sidebar"
+    class="sidebar-shell h-screen w-64 fixed left-0 top-0 overflow-y-auto bg-slate-100 dark:bg-slate-950 flex flex-col py-6 z-40">
+    <div class="sidebar-brand sidebar-section px-8 mb-10 flex items-center gap-3">
+      <div class="w-11 h-11 rounded-2xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined">bakery_dining</span>
+      </div>
+      <div class="sidebar-copy min-w-0">
+        <h1 class="text-xl font-bold text-rose-900 dark:text-rose-100 headline-font">Atelier Admin</h1>
+        <p class="text-xs font-semibold tracking-wide text-slate-500 uppercase mt-1">Chocolatero Principal</p>
+      </div>
+    </div>
+    <nav class="flex-1 space-y-1">
+      <a class="sidebar-link flex items-center text-slate-600 dark:text-slate-400 hover:text-rose-500 px-8 py-3 transition-transform duration-300 hover:translate-x-1 font-manrope text-sm font-semibold tracking-wide"
+        href="../dashboard/">
+        <span class="material-symbols-outlined mr-3">dashboard</span>
+        <span class="nav-label">Tablero</span>
+      </a>
+      <a class="sidebar-link flex items-center text-slate-600 dark:text-slate-400 hover:text-rose-500 px-8 py-3 transition-transform duration-300 hover:translate-x-1 font-manrope text-sm font-semibold tracking-wide"
+        href="../usuarios/">
+        <span class="material-symbols-outlined mr-3">group</span>
+        <span class="nav-label">Usuarios</span>
+      </a>
+      <a class="sidebar-link flex items-center text-slate-600 dark:text-slate-400 hover:text-rose-500 px-8 py-3 transition-transform duration-300 hover:translate-x-1 font-manrope text-sm font-semibold tracking-wide"
+        href="../categorias/">
+        <span class="material-symbols-outlined mr-3">category</span>
+        <span class="nav-label">Categorias</span>
+      </a>
+      <!-- Active Tab: Inventory -->
+      <a class="sidebar-link active-link flex items-center bg-white dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 rounded-l-full ml-4 pl-4 py-3 shadow-sm font-manrope text-sm font-bold tracking-wide active:opacity-90 transition-opacity"
+        href="./">
+        <span class="material-symbols-outlined mr-3" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+        <span class="nav-label">Productos</span>
+      </a>
+      <a class="sidebar-link flex items-center text-slate-600 dark:text-slate-400 hover:text-rose-500 px-8 py-3 transition-transform duration-300 hover:translate-x-1 font-manrope text-sm font-semibold tracking-wide"
+        href="../reportes/">
+        <span class="material-symbols-outlined mr-3">assessment</span>
+        <span class="nav-label">Reportes</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer px-8 mt-auto pt-10">
+      <button
+        class="sidebar-action w-full py-3 bg-primary text-on-primary rounded-xl font-bold text-sm shadow-sm hover:opacity-90 transition-all flex items-center justify-center gap-2">
+        <span class="material-symbols-outlined text-sm">add</span>
+        <span class="sidebar-action-label">Nuevo Lote</span>
+      </button>
+      <div class="mt-8 border-t border-outline-variant/20 pt-6">
+        <a class="sidebar-footer-link flex items-center text-slate-600 dark:text-slate-400 hover:text-rose-500 px-0 py-3 transition-transform duration-300 hover:translate-x-1 font-manrope text-sm font-semibold tracking-wide"
+          href="../">
+          <span class="material-symbols-outlined mr-3">logout</span>
+          <span class="nav-label">Cerrar sesion</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+  <button class="panel-overlay lg:hidden" id="panel-overlay" type="button" aria-label="Cerrar menú lateral"></button>
+  <!-- Main Content Area -->
+  <main class="main-shell ml-64 min-h-screen">
+    <!-- Top Bar -->
+    <header
+      class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-md sticky top-0 z-30 shadow-sm shadow-rose-900/5 px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center w-full gap-3">
+      <div class="flex items-center gap-3 flex-1 min-w-0">
+        <button aria-label="Abrir menú lateral" class="inline-flex lg:hidden items-center justify-center w-10 h-10 rounded-full bg-white/80 text-slate-600 shadow-sm" data-sidebar-toggle="mobile" type="button">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+        <button aria-label="Contraer menú lateral" class="hidden lg:inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/80 text-slate-600 shadow-sm" data-sidebar-toggle="desktop" type="button">
+          <span class="material-symbols-outlined">left_panel_close</span>
+        </button>
+        <div class="relative flex-1 max-w-xs sm:max-w-sm md:max-w-md">
+          <span
+            class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+          <input
+            class="bg-surface-container-highest border-none rounded-xl pl-10 pr-4 py-2.5 text-sm w-full focus:ring-1 focus:ring-surface-tint/30 transition-all focus:bg-white outline-none"
+            placeholder="Buscar productos..." type="text" />
+        </div>
+      </div>
+      <div class="flex items-center gap-2 sm:gap-4 lg:gap-6 shrink-0">
+        <div class="hidden sm:flex items-center gap-2 lg:gap-4">
+          <button class="p-2 text-slate-500 hover:bg-rose-50/50 rounded-full transition-colors">
+            <span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+          </button>
+          <button class="p-2 text-slate-500 hover:bg-rose-50/50 rounded-full transition-colors">
+            <span class="material-symbols-outlined" data-icon="settings">settings</span>
+          </button>
+        </div>
+        <div class="h-8 w-8 rounded-full overflow-hidden border-2 border-primary-fixed">
+          <img alt="Admin Profile Avatar" class="h-full w-full object-cover"
+            data-alt="User profile avatar of a chocolatier admin"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSXRr784hjiOePOdR6Q-qp_CRnI8s5Bzb3DbiSrJUjcexsZPU6OfNYmXYKWc1lbc5p0aM10tQAqJEvtj2uwkDnWVu7g-1MLD7vvp8l6AAXaXpUDNJ9UBEwChMx_mLJ3Fuegsp2bJoHebMhTiCrUY1qIbUhg6QV48g9tl12bTzWFwU7ycTR-YfuRReAalvUe4k6r2NonVKy7TEGYXAyhqIZrTlyi0ooE9cXmH-46lp7w9fDOolSlHlW3Oc7xhjwzYy3iB2YQV4rovqf" />
+        </div>
+      </div>
+    </header>
+    <div class="p-4 sm:p-6 lg:p-8">
+      <!-- Hero Stats / Editorial Header -->
+      <div class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4 lg:gap-6">
+        <div>
+            <h2 class="headline-font text-4xl font-black text-on-surface leading-tight">Gestion de <span
+              class="text-primary italic">Productos</span></h2>
+            <p class="text-on-surface-variant font-medium mt-2 max-w-lg">Administra el catalogo artesanal y el stock disponible de la temporada actual.</p>
+        </div>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <div class="bg-primary-fixed px-6 py-4 rounded-xl flex flex-col">
+            <span class="text-[10px] uppercase tracking-widest font-bold text-on-primary-fixed-variant mb-1">Total de SKU</span>
+            <span class="headline-font text-2xl font-bold text-on-primary-fixed">1,402</span>
+          </div>
+          <div class="bg-secondary-fixed px-6 py-4 rounded-xl flex flex-col">
+            <span class="text-[10px] uppercase tracking-widest font-bold text-on-secondary-fixed-variant mb-1">Alertas de stock bajo</span>
+            <span class="headline-font text-2xl font-bold text-error">12</span>
+          </div>
+        </div>
+      </div>
+      <!-- Filters Section -->
+      <div class="bg-surface-container-low rounded-xl p-5 mb-8 flex flex-wrap items-center gap-4">
+        <div class="flex flex-col gap-1.5 min-w-[180px]">
+          <label class="text-[11px] font-bold text-on-surface-variant uppercase px-1">Categoria</label>
+          <select
+            class="bg-white border-none rounded-lg px-3 py-2 text-sm shadow-sm focus:ring-1 focus:ring-primary-container/20 outline-none cursor-pointer">
+            <option>Todos los productos</option>
+            <option>Trufas</option>
+            <option>Barras oscuras</option>
+            <option>Seleccion con leche</option>
+            <option>Colecciones ganache</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-1.5 min-w-[180px]">
+          <label class="text-[11px] font-bold text-on-surface-variant uppercase px-1">Rango de precio</label>
+          <select
+            class="bg-white border-none rounded-lg px-3 py-2 text-sm shadow-sm focus:ring-1 focus:ring-primary-container/20 outline-none cursor-pointer">
+            <option>Cualquier precio</option>
+            <option>$0 - $25</option>
+            <option>$25 - $75</option>
+            <option>$75+</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-1.5 min-w-[180px]">
+          <label class="text-[11px] font-bold text-on-surface-variant uppercase px-1">Estado de stock</label>
+          <select
+            class="bg-white border-none rounded-lg px-3 py-2 text-sm shadow-sm focus:ring-1 focus:ring-primary-container/20 outline-none cursor-pointer">
+            <option>Todos</option>
+            <option>En stock</option>
+            <option>Stock bajo</option>
+            <option>Sin stock</option>
+          </select>
+        </div>
+        <button class="mt-auto bg-white hover:bg-rose-50 p-2.5 rounded-lg text-primary transition-colors shadow-sm">
+          <span class="material-symbols-outlined block">tune</span>
+        </button>
+      </div>
+      <!-- Inventory List (Bento-style Table) -->
+      <div class="bg-white rounded-xl overflow-hidden shadow-sm border border-outline-variant/10">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-surface-container-low/50">
+              <th class="px-6 py-5 text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Imagen</th>
+              <th class="px-6 py-5 text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Detalles del producto</th>
+              <th class="px-6 py-5 text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Categoria</th>
+              <th class="px-6 py-5 text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Nivel de stock</th>
+              <th class="px-6 py-5 text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Precio</th>
+              <th class="px-6 py-5 text-[11px] font-bold uppercase tracking-wider text-on-surface-variant text-right">
+                Acciones</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-surface-container">
+            <!-- Product 1 -->
+            <tr class="hover:bg-surface-container-lowest transition-colors group">
+              <td class="px-6 py-4">
+                <div class="w-16 h-16 rounded-lg overflow-hidden bg-rose-50 shadow-sm border border-outline-variant/20">
+                  <img alt="Rose Infused Truffle" class="w-full h-full object-cover"
+                    data-alt="High-end chocolate truffles with rose petal garnish"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKvF1NIYe1GEj4QKkscW3adZTno2gNKOfyY7j7ZJrxcIj6Td1MrbOU9KMmSXzqvXzp7gUbV70R4Q4AxmSH0kAYanfvd9rMQVZCeznT6CKDKuTESEfGEAIzPnjHkPcjRnONtKVsxLzERI2cdcGNxYAk-fciguupgQzqeO4o8gNPzmk84Rwh4KtuHrk4rApP3vCTRaDovNvwUOzOXc5UFZGOnj_sVNamBYeIxYu2KyCKBKguD6h_Fe76-0kvmBmwp-SYQttmPas40xak" />
+                </div>
+              </td>
+              <td class="px-6 py-4">
+                <div class="flex flex-col">
+                  <span class="font-bold text-on-surface group-hover:text-primary transition-colors">Midnight Rose
+                    Truffles</span>
+                  <span class="text-xs font-mono text-secondary tracking-tighter mt-1">SKU: CR-2024-TRF-01</span>
+                </div>
+              </td>
+              <td class="px-6 py-4">
+                <span
+                  class="inline-block px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed text-[11px] font-bold rounded-full">Categoria: Trufa</span>
+              </td>
+              <td class="px-6 py-4">
+                <div class="flex flex-col gap-1.5">
+                  <span class="text-sm font-semibold text-on-surface">142 unidades</span>
+                  <div class="w-24 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+                    <div class="h-full bg-primary-container w-[70%]"></div>
+                  </div>
+                </div>
+              </td>
+              <td class="px-6 py-4">
+                <span class="headline-font font-bold text-on-surface">$32.00</span>
+              </td>
+              <td class="px-6 py-4 text-right">
+                <button class="p-2 hover:bg-rose-50 text-slate-400 hover:text-primary rounded-lg transition-all">
+                  <span class="material-symbols-outlined">more_vert</span>
+                </button>
+              </td>
+            </tr>
+            <!-- Product 2 -->
+            <tr class="hover:bg-surface-container-lowest transition-colors group">
+              <td class="px-6 py-4">
+                <div class="w-16 h-16 rounded-lg overflow-hidden bg-rose-50 shadow-sm border border-outline-variant/20">
+                  <img alt="Dark Sea Salt Bar" class="w-full h-full object-cover"
+                    data-alt="Dark chocolate bar with visible crystals of sea salt"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNN4fdvwsfOgLfPvnnUIprG7l8aZ53wTdYeCY6K_OSHEdQltMo_WJh0Ia-kYmUdXEPwU3wjMbK_Z9DEdd4ClVfORPsGs5LhCoovwQ-a9Wl8GfmUJCMNgZ8FhitoBjAiBZ-Uwspa3GWHQ5Baw3q01TJ9BjhSwvE0kTRPC8PwRUHB2KZFtdiGN7dJp-L1RAQrJKDrtrH76uVRo7fmnAvin34391DN-shUarM8CgouwQUYXiN5DtPR5wdCt4KZWVaUM9B33ZfBLF8727g" />
+                </div>
+              </td>
+              <td class="px-6 py-4">
+                <div class="flex flex-col">
+                  <span class="font-bold text-on-surface group-hover:text-primary transition-colors">Sea Salt Silk
+                    Noir</span>
+                  <span class="text-xs font-mono text-secondary tracking-tighter mt-1">SKU: CR-2024-BAR-12</span>
+                </div>
+              </td>
+              <td class="px-6 py-4">
+                <span
+                  class="inline-block px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed text-[11px] font-bold rounded-full">Categoria: Barra oscura</span>
+              </td>
+              <td class="px-6 py-4">
+                <div class="flex flex-col gap-1.5">
+                  <span class="text-sm font-bold text-error">8 unidades</span>
+                  <div class="w-24 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+                    <div class="h-full bg-error w-[15%]"></div>
+                  </div>
+                </div>
+              </td>
+              <td class="px-6 py-4">
+                <span class="headline-font font-bold text-on-surface">$12.50</span>
+              </td>
+              <td class="px-6 py-4 text-right">
+                <button class="p-2 hover:bg-rose-50 text-slate-400 hover:text-primary rounded-lg transition-all">
+                  <span class="material-symbols-outlined">more_vert</span>
+                </button>
+              </td>
+            </tr>
+            <!-- Product 3 -->
+            <tr class="hover:bg-surface-container-lowest transition-colors group">
+              <td class="px-6 py-4">
+                <div class="w-16 h-16 rounded-lg overflow-hidden bg-rose-50 shadow-sm border border-outline-variant/20">
+                  <img alt="White Strawberry Ganache" class="w-full h-full object-cover"
+                    data-alt="White chocolate bonbons with strawberry filling"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCykf6Dd6bVgfFYOY_ZCVkyO8kR8eClYAh4DwPItUD5Cqz4oLCPjuVnOaibVt2pW9XzOFrtes1maNmG6Gk8ByAjuss5snxFz8HTXSzJthC-6LH1sBEh1XhuG-Te64L4v_EEkxY0z8qabmL1Z0ijjBrZC0wircQLcj-1NIDCp8BY7vM0S58yNdvMKIZHgpvyvzlPcF9TZo8gIfJbg0xPkguAn1TsC2qSS0cQOeoAHFV6AOJpoJ4PIfyp-HkeKE7tgYuUydiqvm2P-GST" />
+                </div>
+              </td>
+              <td class="px-6 py-4">
+                <div class="flex flex-col">
+                  <span class="font-bold text-on-surface group-hover:text-primary transition-colors">Wild Strawberry
+                    Blush</span>
+                  <span class="text-xs font-mono text-secondary tracking-tighter mt-1">SKU: CR-2024-GAN-04</span>
+                </div>
+              </td>
+              <td class="px-6 py-4">
+                <span
+                  class="inline-block px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed text-[11px] font-bold rounded-full">Categoria: Ganache</span>
+              </td>
+              <td class="px-6 py-4">
+                <div class="flex flex-col gap-1.5">
+                  <span class="text-sm font-semibold text-on-surface">56 unidades</span>
+                  <div class="w-24 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+                    <div class="h-full bg-primary-container w-[45%]"></div>
+                  </div>
+                </div>
+              </td>
+              <td class="px-6 py-4">
+                <span class="headline-font font-bold text-on-surface">$28.00</span>
+              </td>
+              <td class="px-6 py-4 text-right">
+                <button class="p-2 hover:bg-rose-50 text-slate-400 hover:text-primary rounded-lg transition-all">
+                  <span class="material-symbols-outlined">more_vert</span>
+                </button>
+              </td>
+            </tr>
+            <!-- Product 4 -->
+            <tr class="hover:bg-surface-container-lowest transition-colors group">
+              <td class="px-6 py-4">
+                <div class="w-16 h-16 rounded-lg overflow-hidden bg-rose-50 shadow-sm border border-outline-variant/20">
+                  <img alt="Gold Leaf Praline" class="w-full h-full object-cover"
+                    data-alt="Premium chocolate praline topped with edible gold leaf"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAC5s9p68tR1XNwN29xAW1sgOkH2hVvEyxhCM6VZ34w5k0J9xJV6UqIQLIKf9KZLUJOLaQELyoEsCgiFU975JxM6VqMvIs9apJzEoq5L3GUENEmARJSm3Yy5W2230DUP8KBmytgaoEheCpdOrHFFOKW9nPmAL46rDSe28s_3eqooDRtyZvMaKpe5oFRfnL0Fm-fGYrXSFQFOsiVjZE5XX1klXrUHkJOwAaTkAbMSrcNnRS-2OzNfBhS8iWvpzR2mW0cYgGhpUbzU8Ut" />
+                </div>
+              </td>
+              <td class="px-6 py-4">
+                <div class="flex flex-col">
+                  <span class="font-bold text-on-surface group-hover:text-primary transition-colors">Gold Leaf Praline
+                    Crown</span>
+                  <span class="text-xs font-mono text-secondary tracking-tighter mt-1">SKU: CR-2024-LTD-88</span>
+                </div>
+              </td>
+              <td class="px-6 py-4">
+                <span
+                  class="inline-block px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed text-[11px] font-bold rounded-full">Categoria: Edicion especial</span>
+              </td>
+              <td class="px-6 py-4">
+                <div class="flex flex-col gap-1.5">
+                  <span class="text-sm font-semibold text-on-surface">210 unidades</span>
+                  <div class="w-24 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+                    <div class="h-full bg-primary-container w-[90%]"></div>
+                  </div>
+                </div>
+              </td>
+              <td class="px-6 py-4">
+                <span class="headline-font font-bold text-on-surface">$45.00</span>
+              </td>
+              <td class="px-6 py-4 text-right">
+                <button class="p-2 hover:bg-rose-50 text-slate-400 hover:text-primary rounded-lg transition-all">
+                  <span class="material-symbols-outlined">more_vert</span>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <!-- Pagination -->
+        <div
+          class="px-6 py-5 bg-surface-container-low/30 border-t border-surface-container flex items-center justify-between">
+          <p class="text-xs font-semibold text-on-surface-variant">Mostrando 1 a 4 de 1,402 productos</p>
+          <div class="flex gap-2">
+            <button
+              class="px-4 py-2 bg-secondary-fixed text-on-secondary-fixed text-xs font-bold rounded-lg hover:opacity-80 transition-opacity">Anterior</button>
+            <button
+              class="px-4 py-2 bg-primary text-on-primary text-xs font-bold rounded-lg hover:opacity-90 transition-opacity">Pagina
+              siguiente</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <!-- Floating Action Button for Mobile Context -->
+  <button
+    class="fixed bottom-8 right-8 bg-primary text-on-primary h-14 w-14 rounded-full flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-transform md:hidden z-50">
+    <span class="material-symbols-outlined">add</span>
+  </button>
+  <script>
+  (function () {
+    const body = document.body;
+    const overlay = document.getElementById('panel-overlay');
+    const mobileToggle = document.querySelector('[data-sidebar-toggle="mobile"]');
+    const desktopToggle = document.querySelector('[data-sidebar-toggle="desktop"]');
+    const desktopIcon = desktopToggle ? desktopToggle.querySelector('.material-symbols-outlined') : null;
+
+    function syncDesktopIcon() {
+      if (!desktopIcon) {
+        return;
+      }
+
+      desktopIcon.textContent = body.classList.contains('sidebar-collapsed') ? 'left_panel_open' : 'left_panel_close';
+    }
+
+    function closeMobileSidebar() {
+      body.classList.remove('sidebar-open');
+    }
+
+    if (mobileToggle) {
+      mobileToggle.addEventListener('click', function () {
+        body.classList.toggle('sidebar-open');
+      });
+    }
+
+    if (desktopToggle) {
+      desktopToggle.addEventListener('click', function () {
+        body.classList.toggle('sidebar-collapsed');
+        syncDesktopIcon();
+      });
+    }
+
+    if (overlay) {
+      overlay.addEventListener('click', closeMobileSidebar);
+    }
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth >= 1024) {
+        closeMobileSidebar();
+      }
+    });
+
+    syncDesktopIcon();
+  }());
+  </script>
+</body>
+
+</html>
